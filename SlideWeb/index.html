@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlideWeb</title>
+  <!-- Microsoft Office.js API -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 1. KURULUM / URL GİRİŞ EKRANI -->
+  <div id="setup-view" class="setup-container">
+    <div class="setup-card">
+      <div class="brand-header">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>SlideWeb</h1>
+          <p class="subtitle">Slaytınızın içine canlı bir web sayfası, grafik veya pano yerleştirin</p>
+        </div>
+      </div>
+
+      <form id="url-form" class="url-form" novalidate>
+        <label for="url-input" class="input-label">Web Sayfası Adresi (HTTPS)</label>
+        <div class="input-row">
+          <div class="input-wrapper">
+            <span class="protocol-badge">https://</span>
+            <input
+              type="text"
+              id="url-input"
+              placeholder="maps.app.goo.gl/… veya web adresi"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <button type="submit" id="load-btn" class="primary-btn">
+            <span>Sayfayı Yükle</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div id="error-message" class="error-box hidden" role="alert"></div>
+      </form>
+
+      <div class="divider-row">
+        <span>VEYA DOSYA YÜKLE</span>
+      </div>
+
+      <div class="upload-section">
+        <input
+          type="file"
+          id="html-file-input"
+          accept=".html,.htm,.jpg,.jpeg,.png,text/html"
+          class="hidden"
+        />
+        <div id="html-dropzone" class="upload-dropzone" role="button" tabindex="0" aria-label="Bilgisayardan HTML Dosyası Yükle">
+          <div class="upload-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <polyline points="9 15 12 12 15 15"></polyline>
+            </svg>
+          </div>
+          <div class="upload-texts">
+            <span class="upload-title">HTML veya 360° fotoğraf seçin</span>
+            <span class="upload-subtitle">Tek HTML dosyası veya 2:1 oranlı panoramik JPG / PNG</span>
+          </div>
+          <span class="upload-action-badge">Dosya Seç</span>
+        </div>
+      </div>
+
+      <div class="Presets-section">
+        <span class="presets-title">Hızlı Test Örnekleri (Gömülebilir Siteler):</span>
+        <div class="presets-grid">
+          <button type="button" class="preset-chip" data-url="https://economicfreedom.heritage.org/pages/dataviz">
+            🌍 Ekonomik Özgürlük
+          </button>
+          <button type="button" class="preset-chip" data-share="2zz3dW73AJQ1TmDJ6" data-url="https://www.google.com/maps/@39.0003929,125.7518616,3a,90y,30.3h,93.82t/data=!3m8!1e1!3m6!1sCIHM0ogKEICAgIC4ht6TDA!2e10!3e11">
+            🌐 360° Yanggakdo
+          </button>
+          <button type="button" class="preset-chip" data-url="https://tr.m.wikipedia.org/wiki/Anasayfa">
+            📚 Wikipedia (TR)
+          </button>
+          <button type="button" class="preset-chip" data-url="https://www.openstreetmap.org/export/embed.html?bbox=28.8,40.95,29.15,41.1&layer=mapnik">
+            🗺️ Canlı Harita (İstanbul)
+          </button>
+          <button type="button" class="preset-chip" data-url="https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_tr.html">
+            ⚡ Elektrik Devresi Simülasyonu
+          </button>
+          <button type="button" class="preset-chip" data-url="https://www.bing.com">
+            🔍 Bing Arama
+          </button>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <div>
+          Sunumu açacak bilgisayarda da SlideWeb kurulu olmalı. Google Maps ve YouTube internet gerektirir. Bazı siteler slayt içine yerleştirmeye izin vermez.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CANLI WEB GÖRÜNTÜLEYİCİ EKRANI -->
+  <div id="viewer-view" class="viewer-container hidden">
+    <!-- Üst Kontrol Çubuğu (Sunum Modunda Otomatik Gizlenir) -->
+    <div id="toolbar" class="toolbar">
+      <div class="toolbar-left">
+        <button type="button" id="change-url-btn" class="tool-btn" title="Web Adresini veya HTML Dosyasını Değiştir">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          <span>Kaynağı Değiştir</span>
+        </button>
+
+        <button type="button" id="reload-btn" class="tool-btn icon-only" title="Sayfayı Yenile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </button>
+
+        <div class="url-pill" id="current-url-display" title="">https://...</div>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="zoom-controls" title="Sayfa Ölçeklendirme">
+          <button type="button" id="auto-fit-btn" class="tool-btn auto-fit-btn" title="Kutuyu yeniden boyutlandırdıkça masaüstü görünümünü (1280px) otomatik orantılı küçült/büyüt">
+            Otomatik Sığdır
+          </button>
+          <button type="button" id="zoom-out-btn" class="tool-btn icon-only" title="Küçült (-)">−</button>
+          <span id="zoom-label" class="zoom-label">100%</span>
+          <button type="button" id="zoom-in-btn" class="tool-btn icon-only" title="Büyüt (+)">+</button>
+        </div>
+
+        <button type="button" id="open-external-btn" class="tool-btn" title="Tarayıcıda Aç">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="hide-toolbar-btn" class="tool-btn icon-only" title="Araç Çubuğunu Gizle">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Araç çubuğu gizlendiğinde sağ üst köşede beliren mini buton -->
+    <button type="button" id="show-toolbar-btn" class="floating-toggle hidden" title="Kontrol Çubuğunu Göster">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+
+    <!-- İnteraktif Web Çerçevesi -->
+    <div id="iframe-wrapper" class="iframe-wrapper">
+      <iframe
+        id="web-frame" title="Etkileşimli slayt içeriği"
+        src="about:blank"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; geolocation"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

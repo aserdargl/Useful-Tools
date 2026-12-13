@@ -1,0 +1,9 @@
+﻿SlideWeb • PowerPoint eklentisi
+
+Windows 10/11 ve 64 bit masaüstü PowerPoint için. Önce sunumlarınızı kaydedin. Sonraki adımda PowerPoint’i zorla kapatma seçeneğini işaretlerseniz kurulum kapatmadan önce onayınızı ister.
+
+Kurulum yalnızca hesabınız için PowerPoint şeridine SlideWeb sekmesini ekler. İçerik, PowerPoint açıkken bilgisayarınızda https://localhost:37423 adresinden sunulur. BAT, Node.js veya yönetici hesabı gerekmez.
+
+Kurulum bu kullanıcı için iki yıllık, özel anahtarı dışarı aktarılamayan bir localhost sunucu sertifikası oluşturur. Windows bu sertifikaya güvenmeniz için onay isteyebilir. Devam ederseniz yalnızca bu kurulumda oluşturulan sertifika kullanıcı hesabınızın güvenilen kök deposuna eklenir. Kaldırıcı sertifikayı ve eklenti kayıtlarını temizler.
+
+Sunumu başka bir bilgisayarda etkileşimli kullanmak için orada da SlideWeb kurulmalıdır. Office web eklentilerinin çalışmasına izin verilmelidir. Google Maps, YouTube ve Office.js internet erişimi gerektirebilir. Yerel 360° fotoğraflar slayta sığması için sıkıştırılır.

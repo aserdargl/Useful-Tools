@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ekonomik Özgürlük Endeksi</title>
+  <link rel="stylesheet" href="map.css">
+  <script defer src="map.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Ekonomik Özgürlük Endeksi</h1>
+    <div class="years">
+      <button id="prev" aria-label="Önceki yıl">‹</button>
+      <select id="year" aria-label="Endeks yılı"></select>
+      <button id="next" aria-label="Sonraki yıl">›</button>
+    </div>
+    <select id="metric" aria-label="Gösterge"></select>
+    <select id="country" aria-label="Ülke"><option value="">Ülke seçin</option></select>
+    <button id="reset">Sıfırla</button>
+  </header>
+  <main>
+    <section aria-label="Dünya haritası">
+      <svg id="map" viewBox="-2480 -1300 4960 2220" role="img" aria-label="Ülke puanları. Ayrıntılar için haritadan veya listeden bir ülke seçin.">
+        <g id="land" fill-rule="evenodd"></g>
+        <circle id="marker" r="41" fill="none" stroke="#10283e" stroke-width="8" pointer-events="none" visibility="hidden"/>
+      </svg>
+      <div class="zoom">
+        <button id="plus" aria-label="Yakınlaştır">+</button>
+        <button id="minus" aria-label="Uzaklaştır">−</button>
+        <button id="fit" aria-label="Dünyayı sığdır" title="Dünyayı sığdır">⛶</button>
+      </div>
+      <div id="tip" hidden></div>
+      <div id="status" role="status">Harita yükleniyor…</div>
+    </section>
+    <aside hidden>
+      <button id="close" aria-label="Ayrıntıları kapat">×</button>
+      <h2 aria-live="polite"></h2>
+      <div id="summary"></div>
+      <dl></dl>
+    </aside>
+  </main>
+  <footer>
+    <div id="legend"></div>
+    <small>The Heritage Foundation · Natural Earth</small>
+  </footer>
+</body>
+</html>

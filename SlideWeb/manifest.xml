@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xsi:type="ContentApp">
+
+  <!-- Benzersiz Eklenti Kimliği (GUID) - Mağaza için sabittir -->
+  <Id>a4f9d8c2-7e31-4b5a-9c12-8f6e5d4c3b2a</Id>
+
+  <!-- Eklenti Sürümü -->
+  <Version>1.0.0.0</Version>
+
+  <!-- Geliştirici / Şirket Adı -->
+  <ProviderName>Interactive Web Viewer</ProviderName>
+
+  <!-- Varsayılan Dil -->
+  <DefaultLocale>tr-TR</DefaultLocale>
+
+  <!-- PowerPoint'te Görünecek Ad -->
+  <DisplayName DefaultValue="İnteraktif Web Görüntüleyici">
+    <Override Locale="en-US" Value="Interactive Web Viewer" />
+  </DisplayName>
+
+  <!-- Eklenti Açıklaması -->
+  <Description DefaultValue="PowerPoint slaytlarınızın içine canlı ve interaktif web sayfaları, panolar ve araçlar gömün.">
+    <Override Locale="en-US" Value="Embed live, interactive web pages, dashboards, and tools directly into your PowerPoint slides." />
+  </Description>
+
+  <!-- Mağaza İkonları (32x32 ve 64x64/80x80) -->
+  <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-80.png" />
+
+  <!-- Mağaza Onayı İçin Zorunlu Destek Bağlantısı -->
+  <SupportUrl DefaultValue="https://localhost:3000/support.html" />
+
+  <!-- Güvenilir Alan Adları -->
+  <AppDomains>
+    <AppDomain>https://localhost:3000</AppDomain>
+  </AppDomains>
+
+  <!-- Hedef Uygulama: PowerPoint (Presentation) -->
+  <Hosts>
+    <Host Name="Presentation" />
+  </Hosts>
+
+  <!-- Varsayılan Boyut ve Kaynak Adresi -->
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/index.html" />
+    <RequestedWidth>860</RequestedWidth>
+    <RequestedHeight>520</RequestedHeight>
+  </DefaultSettings>
+
+  <!-- URL ayarını .pptx dosyasına kaydedebilmek için gereken izin -->
+  <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>

@@ -1,0 +1,71 @@
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body {
+  margin:0; height:100dvh; display:flex; flex-direction:column;
+  font:clamp(14px,1.18vw,24px)/1.25 "Segoe UI",sans-serif;
+  color:#172c43; font-variant-numeric:tabular-nums;
+}
+header, footer, .years, #legend, #legend span, #summary {
+  display:flex; align-items:center; gap:.65em; flex-wrap:wrap;
+}
+header, footer { padding:.8em 1.3em; justify-content:space-between }
+header { padding-right:3.4em; border-bottom:1px solid #dde5eb }
+h1 { font-size:1.5em; letter-spacing:-.04em; margin:0 auto 0 0 }
+select, button {
+  font:inherit; font-weight:600; color:inherit; background:white; cursor:pointer;
+  border:1px solid #cdd7e1; border-radius:6px; height:2.45em; padding:0 .75em;
+}
+button:hover:enabled,select:hover { background:#edf4fa }
+button:disabled { opacity:.38; cursor:default }
+:focus-visible { outline:3px solid #2272bb; outline-offset:1px }
+#country { width:11em }
+#metric { width:14em }
+.years { gap:0; flex-wrap:nowrap }
+.years button, .zoom button, #close {
+  font-size:1.45em; font-weight:400; width:1.7em; height:1.7em;
+  line-height:1; padding:0;
+}
+.years button { color:#14619a }
+#prev { border-radius:6px 0 0 6px }
+#next { border-radius:0 6px 6px 0 }
+#year { border-radius:0; border-inline:none }
+main { display:flex; flex:1; min-height:0; background:#f4f8fb }
+section { flex:1; position:relative; min-width:0; overflow:hidden }
+svg { width:100%; height:100%; display:block; touch-action:none; user-select:none }
+path { stroke:white; stroke-width:.65; vector-effect:non-scaling-stroke; cursor:pointer }
+path.selected, path:hover { stroke:#10283e; stroke-width:1.9; paint-order:fill stroke }
+path:hover { filter:brightness(1.1) }
+.zoom { position:absolute; bottom:1em; left:1em; display:grid; gap:4px }
+#tip, #status { position:absolute; pointer-events:none; padding:.5em .85em; border-radius:6px }
+#tip { background:#142c41; color:white; font-weight:600; max-width:95% }
+#status { top:50%; left:50%; transform:translate(-50%,-50%); background:white }
+aside { width:22em; max-width:47vw; padding:1.1em; background:white; overflow:auto; border-left:1px solid #dce5ec }
+#close { float:right; border:none }
+h2 { margin:0 0 .45em; font-size:1.38em; letter-spacing:-.025em }
+#summary { padding:.6em .8em; background:#f3f6fa; border-left:5px solid; justify-content:space-between }
+#summary b { font-size:1.5em }
+dl { margin:.5em 0 0 }
+dl div { display:flex; justify-content:space-between; padding:.42em .3em; border-bottom:1px solid #edf0f5 }
+.active { background:#edf4fa; font-weight:600 }
+dd { margin:0; font-weight:650 }
+footer { border-top:1px solid #dde5eb; font-size:.91em }
+#legend { gap:.55em 1.2em }
+#legend span { gap:.4em }
+i { width:.9em; height:.9em; border-radius:3px }
+small { color:#526578; font-size:.9em }
+@media (max-height:600px) {
+  header, footer { padding-block:.45em }
+  dl div { padding-block:.25em }
+}
+@media (max-width:1000px) {
+  h1 { width:100%; font-size:1.15em }
+  header,footer { justify-content:flex-start }
+  aside { width:19em }
+}
+@media (max-width:650px) {
+  body { font-size:12px }
+  header { padding-right:1em }
+  main { position:relative }
+  aside { position:absolute; right:0; height:100%; max-width:90vw }
+  #legend { gap:.35em .8em }
+}

@@ -1,0 +1,14 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon><tabs><tab id="PanoburgTab" label="SlideWeb">
+    <group id="PanoburgPlaces" label="Harita ve panorama">
+      <button id="maps" label="Google Maps" imageMso="HyperlinkInsert" size="large" onAction="AddSlide" screentip="Street View veya harita bağlantısı ekle"/>
+      <button id="heritage" label="Ekonomik Özgürlük" imageMso="WebPagePreview" size="large" onAction="AddSlide" screentip="Heritage dünya haritasını ekle (1995–2026)"/>
+      <button id="photo" label="360° Fotoğraf" imageMso="PictureInsertFromFile" size="large" onAction="AddSlide" screentip="2:1 panoramik fotoğraf yükle"/>
+    </group>
+    <group id="PanoburgContent" label="Etkileşimli slayt ekle">
+      <button id="web" label="Web Sayfası" size="large" imageMso="WebPagePreview" onAction="AddSlide"/>
+      <button id="html" label="HTML Dosyası" size="large" imageMso="FileOpen" onAction="AddSlide"/>
+      <button id="video" label="YouTube" size="large" imageMso="MovieInsert" onAction="AddSlide"/>
+    </group>
+  </tab></tabs></ribbon>
+</customUI>
