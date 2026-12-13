@@ -40,4 +40,8 @@ The installer registers a COM add-in and an Office web add-in for your Windows a
 
 Install SlideWeb on each presentation computer. The map uses local, versioned data. Office.js and online services may require an internet connection.
 
+## License and sources
+
+Original SlideWeb code is released under the [MIT License](LICENSE). Pannellum retains [its own license](assets/pannellum/COPYING). Heritage scores, Natural Earth map data and other third-party materials remain subject to their respective terms.
+
 [Data sources, third-party components and tests](SOURCES.md)

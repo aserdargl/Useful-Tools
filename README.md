@@ -11,4 +11,4 @@ Practical tools for presentations and teaching. Each folder includes its own set
 
 [![SlideWeb ile ekonomik özgürlük haritası](SlideWeb/docs/map.png)](SlideWeb/)
 
-[Kurulum ve kullanım](SlideWeb/README.md) · [English guide](SlideWeb/README.en.md)
+[Kurulum ve kullanım](SlideWeb/README.md) · [English guide](SlideWeb/README.en.md) · [SlideWeb MIT License](SlideWeb/LICENSE)

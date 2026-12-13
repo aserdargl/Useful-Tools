@@ -41,6 +41,8 @@ Kurulum, geçerli Windows hesabına bir COM eklentisi ve Office web eklentisi ka
 
 Sunumu başka bilgisayarda etkileşimli kullanmak için oraya da SlideWeb kurun. Haritanın puanları ve sınırları yerel dosyalardan gelir. Office.js ve çevrim içi hizmetler internet bağlantısı gerektirebilir. Harita verileri kendiliğinden güncellenmez.
 
-## Kaynaklar
+## Lisans ve kaynaklar
+
+SlideWeb için yazılan özgün kod [MIT lisansı](LICENSE) altında yayımlanmıştır. Pannellum’un [kendi lisansı](assets/pannellum/COPYING) geçerlidir. Heritage puanları, Natural Earth harita verileri ve diğer üçüncü taraf içerikleri kendi kullanım koşullarına tabidir.
 
 [Veri kaynakları, üçüncü taraf bileşenleri ve testler](SOURCES.md)
